@@ -1,7 +1,8 @@
 "use client";
 
-import { Row, Text, Button, IconButton } from "@once-ui-system/core";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -13,105 +14,93 @@ const navLinks = [
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <header
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        background: "var(--surface-background)",
-        backdropFilter: "blur(16px)",
-        borderBottom: "1px solid var(--neutral-border-medium)",
-      }}
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        scrolled
+          ? "bg-[hsl(var(--background)/0.8)] backdrop-blur-xl border-b border-[hsl(var(--border))]"
+          : "bg-transparent"
+      )}
     >
-      <Row
-        paddingX="l"
-        paddingY="m"
-        horizontal="space-between"
-        vertical="center"
-        maxWidth="l"
-        style={{ margin: "0 auto" }}
-      >
-        <Text variant="heading-strong-m" onBackground="brand-strong">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a
+          href="#"
+          className="text-xl font-bold text-[hsl(var(--primary))] tracking-tight"
+        >
           RR
-        </Text>
+        </a>
 
         {/* Desktop Nav */}
-        <Row gap="l" hide="s">
+        <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              style={{
-                textDecoration: "none",
-                color: "var(--neutral-on-background-strong)",
-                fontSize: "14px",
-                fontWeight: 500,
-                transition: "color 0.2s ease",
-              }}
+              className="text-sm font-medium text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors duration-200"
             >
               {link.label}
             </a>
           ))}
-        </Row>
+        </nav>
 
-        <Row gap="m" vertical="center">
-          <Button
+        <div className="flex items-center gap-4">
+          <a
             href="https://www.linkedin.com/in/roshane-rodney-563638228"
-            size="s"
-            variant="secondary"
-            hide="s"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex px-4 py-2 text-sm font-medium bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded-lg hover:opacity-90 transition-opacity"
           >
             Connect
-          </Button>
-          <IconButton
-            icon="menu"
-            variant="ghost"
-            size="m"
-            show="s"
+          </a>
+          <button
+            className="md:hidden p-2 text-[hsl(var(--foreground))]"
             onClick={() => setMobileOpen(!mobileOpen)}
-          />
-        </Row>
-      </Row>
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
 
       {/* Mobile Menu */}
-      {mobileOpen && (
-        <div
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            right: 0,
-            background: "var(--surface-background)",
-            backdropFilter: "blur(16px)",
-            borderBottom: "1px solid var(--neutral-border-medium)",
-            padding: "var(--spacing-l)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "var(--spacing-m)",
-          }}
-        >
+      <div
+        className={cn(
+          "md:hidden absolute top-full left-0 right-0 bg-[hsl(var(--background)/0.95)] backdrop-blur-xl border-b border-[hsl(var(--border))] transition-all duration-300 overflow-hidden",
+          mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        )}
+      >
+        <nav className="flex flex-col p-6 gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              style={{
-                textDecoration: "none",
-                color: "var(--neutral-on-background-strong)",
-                fontSize: "16px",
-                fontWeight: 500,
-                padding: "var(--spacing-s) 0",
-              }}
+              className="text-base font-medium text-[hsl(var(--foreground))] py-2"
             >
               {link.label}
             </a>
           ))}
-        </div>
-      )}
+          <a
+            href="https://www.linkedin.com/in/roshane-rodney-563638228"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 px-4 py-3 text-center text-sm font-medium bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded-lg"
+          >
+            Connect
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import { Column, Row, Heading, Text, Card, Grid, Badge, Icon } from "@once-ui-system/core";
+import { Search, Code, Users, Award } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Intelligence & Analysis",
-    icon: "search",
+    icon: Search,
     skills: [
       "Open Source Intelligence (OSINT)",
       "Geopolitical Risk Assessment",
@@ -17,7 +17,7 @@ const skillCategories = [
   },
   {
     title: "Technical Skills",
-    icon: "code",
+    icon: Code,
     skills: [
       "Python",
       "SQL",
@@ -29,7 +29,7 @@ const skillCategories = [
   },
   {
     title: "Professional Skills",
-    icon: "users",
+    icon: Users,
     skills: [
       "Telecommunication",
       "Documentation",
@@ -54,99 +54,79 @@ const certifications = [
 
 export function Skills() {
   return (
-    <section
-      id="skills"
-      style={{
-        padding: "var(--spacing-3xl) var(--spacing-l)",
-        background: "var(--background-page)",
-      }}
-    >
-      <Column maxWidth="l" gap="xl" style={{ margin: "0 auto" }}>
-        <Column gap="m">
-          <Text variant="label-default-s" onBackground="brand-strong">
-            CAPABILITIES
-          </Text>
-          <Heading as="h2" variant="display-strong-l">
+    <section id="skills" className="py-24 px-6">
+      <div className="max-w-5xl mx-auto">
+        {/* Section header */}
+        <div className="mb-16">
+          <span className="text-sm font-medium text-[hsl(var(--primary))] uppercase tracking-wider">
+            Capabilities
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[hsl(var(--foreground))] mt-2">
             Skills & Expertise
-          </Heading>
-          <Text
-            variant="body-default-l"
-            onBackground="neutral-weak"
-            style={{ maxWidth: "600px" }}
-          >
+          </h2>
+          <p className="text-[hsl(var(--muted-foreground))] mt-4 max-w-xl">
             A unique blend of intelligence analysis, technical proficiency, and
             security expertise developed through hands-on experience.
-          </Text>
-        </Column>
+          </p>
+        </div>
 
-        <Grid columns="repeat(auto-fit, minmax(300px, 1fr))" gap="l">
+        {/* Skills grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category) => (
-            <Card
+            <div
               key={category.title}
-              padding="l"
-              radius="l"
-              border="neutral-alpha-medium"
-              background="surface-alpha-medium"
+              className="group p-6 bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-xl hover:border-[hsl(var(--primary)/0.5)] transition-all duration-300"
             >
-              <Column gap="m">
-                <Row gap="m" vertical="center">
-                  <div
-                    style={{
-                      width: "48px",
-                      height: "48px",
-                      borderRadius: "var(--radius-m)",
-                      background: "var(--brand-alpha-medium)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
+              <div className="flex items-center gap-4 mb-5">
+                <div className="w-12 h-12 rounded-lg bg-[hsl(var(--primary)/0.15)] flex items-center justify-center">
+                  <category.icon
+                    size={24}
+                    className="text-[hsl(var(--primary))]"
+                  />
+                </div>
+                <h3 className="text-lg font-semibold text-[hsl(var(--foreground))]">
+                  {category.title}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 text-xs font-medium bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))] rounded-full border border-[hsl(var(--border))]"
                   >
-                    <Icon
-                      name={category.icon as any}
-                      size="m"
-                      onBackground="brand-strong"
-                    />
-                  </div>
-                  <Heading as="h3" variant="heading-strong-m">
-                    {category.title}
-                  </Heading>
-                </Row>
-                <Row gap="s" wrap>
-                  {category.skills.map((skill) => (
-                    <Badge key={skill} variant="neutral" size="s">
-                      {skill}
-                    </Badge>
-                  ))}
-                </Row>
-              </Column>
-            </Card>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-        </Grid>
+        </div>
 
-        <Column gap="m" style={{ paddingTop: "var(--spacing-l)" }}>
-          <Heading as="h3" variant="heading-strong-l">
-            Certifications
-          </Heading>
-          <Row gap="m" wrap>
+        {/* Certifications */}
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <Award size={24} className="text-[hsl(var(--primary))]" />
+            <h3 className="text-xl font-semibold text-[hsl(var(--foreground))]">
+              Certifications
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {certifications.map((cert) => (
-              <Card
+              <div
                 key={cert.name}
-                padding="m"
-                radius="m"
-                border="neutral-alpha-medium"
-                background="surface-alpha-weak"
+                className="p-4 bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-lg"
               >
-                <Column gap="xs">
-                  <Text variant="body-strong-m">{cert.name}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
-                    {cert.status}
-                  </Text>
-                </Column>
-              </Card>
+                <p className="font-medium text-[hsl(var(--foreground))]">
+                  {cert.name}
+                </p>
+                <p className="text-sm text-[hsl(var(--muted-foreground))] mt-1">
+                  {cert.status}
+                </p>
+              </div>
             ))}
-          </Row>
-        </Column>
-      </Column>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

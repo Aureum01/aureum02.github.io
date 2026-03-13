@@ -1,20 +1,20 @@
 "use client";
 
-import { Column, Row, Text, IconButton } from "@once-ui-system/core";
+import { Linkedin, Github, Mail } from "lucide-react";
 
 const socialLinks = [
   {
-    icon: "linkedin",
+    icon: Linkedin,
     href: "https://www.linkedin.com/in/roshane-rodney-563638228",
     label: "LinkedIn",
   },
   {
-    icon: "github",
+    icon: Github,
     href: "https://github.com/Aureum01",
     label: "GitHub",
   },
   {
-    icon: "mail",
+    icon: Mail,
     href: "mailto:roshanerodney@gmail.com",
     label: "Email",
   },
@@ -24,61 +24,45 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      style={{
-        padding: "var(--spacing-xl) var(--spacing-l)",
-        borderTop: "1px solid var(--neutral-border-medium)",
-        background: "var(--surface-background)",
-      }}
-    >
-      <Column maxWidth="l" gap="l" style={{ margin: "0 auto" }}>
-        <Row
-          horizontal="space-between"
-          vertical="center"
-          gap="m"
-          wrap
-        >
-          <Column gap="xs">
-            <Text variant="heading-strong-m" onBackground="brand-strong">
+    <footer className="py-8 px-6 border-t border-[hsl(var(--border))] bg-[hsl(var(--card)/0.5)]">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-6">
+          <div className="text-center sm:text-left">
+            <h3 className="text-lg font-bold text-[hsl(var(--primary))]">
               Roshane Rodney
-            </Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            </h3>
+            <p className="text-sm text-[hsl(var(--muted-foreground))]">
               Intelligence Analyst & Security Professional
-            </Text>
-          </Column>
+            </p>
+          </div>
 
-          <Row gap="s">
+          <div className="flex items-center gap-2">
             {socialLinks.map((link) => (
-              <IconButton
+              <a
                 key={link.label}
-                icon={link.icon as any}
                 href={link.href}
-                variant="ghost"
-                size="m"
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  link.href.startsWith("http") ? "noopener noreferrer" : undefined
+                }
+                className="p-2.5 rounded-lg text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors"
                 aria-label={link.label}
-              />
+              >
+                <link.icon size={20} />
+              </a>
             ))}
-          </Row>
-        </Row>
+          </div>
+        </div>
 
-        <Row
-          horizontal="space-between"
-          vertical="center"
-          gap="m"
-          wrap
-          style={{
-            paddingTop: "var(--spacing-m)",
-            borderTop: "1px solid var(--neutral-alpha-weak)",
-          }}
-        >
-          <Text variant="body-default-s" onBackground="neutral-weak">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[hsl(var(--border)/0.5)]">
+          <p className="text-sm text-[hsl(var(--muted-foreground))]">
             {currentYear} Roshane Rodney. All rights reserved.
-          </Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          </p>
+          <p className="text-sm text-[hsl(var(--muted-foreground))]">
             St. Augustine, FL
-          </Text>
-        </Row>
-      </Column>
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }

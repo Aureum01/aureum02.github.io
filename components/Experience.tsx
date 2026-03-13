@@ -1,6 +1,6 @@
 "use client";
 
-import { Column, Row, Heading, Text, Card, Badge } from "@once-ui-system/core";
+import { Calendar, Building2 } from "lucide-react";
 
 const experiences = [
   {
@@ -8,6 +8,7 @@ const experiences = [
     company: "Allied Universal - World Golf Village Hilton Resort",
     location: "St. Augustine, FL",
     period: "November 2025 - Present",
+    current: true,
     description: [
       "Monitor incoming and outgoing vehicles and verify access",
       "Maintain clear communication with hotel staff and site management",
@@ -20,6 +21,7 @@ const experiences = [
     company: "Allied Universal (Client-Embedded, Contract)",
     location: "Jacksonville, FL",
     period: "March 2025 - November 2025",
+    featured: true,
     description: [
       "Produced structured reports and analytical assessments on global political, security, and environmental events affecting corporate assets across NOAM, EMEA, APAC, and LATAM",
       "Monitored and evaluated geopolitical, diplomatic, and crisis developments using OSINT platforms to inform crisis management",
@@ -27,7 +29,6 @@ const experiences = [
       "Developed automated reporting workflows and prompt engineering to streamline intelligence reports and cut reporting time",
     ],
     tags: ["OSINT", "Risk Assessment", "Geopolitical Analysis", "AI Automation"],
-    featured: true,
   },
   {
     title: "Security Officer",
@@ -57,93 +58,104 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section
-      id="experience"
-      style={{
-        padding: "var(--spacing-3xl) var(--spacing-l)",
-        background: "var(--surface-background)",
-      }}
-    >
-      <Column maxWidth="l" gap="xl" style={{ margin: "0 auto" }}>
-        <Column gap="m">
-          <Text variant="label-default-s" onBackground="brand-strong">
-            CAREER PATH
-          </Text>
-          <Heading as="h2" variant="display-strong-l">
+    <section id="experience" className="py-24 px-6 bg-[hsl(var(--card)/0.3)]">
+      <div className="max-w-4xl mx-auto">
+        {/* Section header */}
+        <div className="mb-16">
+          <span className="text-sm font-medium text-[hsl(var(--primary))] uppercase tracking-wider">
+            Career Path
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[hsl(var(--foreground))] mt-2">
             Professional Experience
-          </Heading>
-          <Text
-            variant="body-default-l"
-            onBackground="neutral-weak"
-            style={{ maxWidth: "600px" }}
-          >
+          </h2>
+          <p className="text-[hsl(var(--muted-foreground))] mt-4 max-w-xl">
             From security operations to intelligence analysis, my career has been
             built on protecting assets and providing actionable insights.
-          </Text>
-        </Column>
+          </p>
+        </div>
 
-        <Column gap="l">
-          {experiences.map((exp, index) => (
-            <Card
-              key={index}
-              padding="l"
-              radius="l"
-              border={exp.featured ? "brand-medium" : "neutral-alpha-medium"}
-              background={exp.featured ? "brand-alpha-weak" : "surface-alpha-medium"}
-            >
-              <Column gap="m">
-                <Row
-                  horizontal="space-between"
-                  vertical="start"
-                  gap="m"
-                  wrap
+        {/* Timeline */}
+        <div className="relative">
+          {/* Timeline line */}
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-[hsl(var(--border))]" />
+
+          <div className="space-y-8">
+            {experiences.map((exp, index) => (
+              <div key={index} className="relative pl-8 md:pl-20">
+                {/* Timeline dot */}
+                <div
+                  className={`absolute left-0 md:left-8 -translate-x-1/2 w-3 h-3 rounded-full border-2 ${
+                    exp.current || exp.featured
+                      ? "bg-[hsl(var(--primary))] border-[hsl(var(--primary))]"
+                      : "bg-[hsl(var(--background))] border-[hsl(var(--muted-foreground))]"
+                  }`}
+                />
+
+                {/* Card */}
+                <div
+                  className={`group p-6 rounded-xl border transition-all duration-300 hover:border-[hsl(var(--primary)/0.5)] ${
+                    exp.featured
+                      ? "bg-[hsl(var(--primary)/0.05)] border-[hsl(var(--primary)/0.3)]"
+                      : "bg-[hsl(var(--card))] border-[hsl(var(--border))]"
+                  }`}
                 >
-                  <Column gap="xs">
-                    <Row gap="s" vertical="center">
-                      <Heading as="h3" variant="heading-strong-l">
-                        {exp.title}
-                      </Heading>
-                      {exp.featured && (
-                        <Badge variant="brand" size="s">
-                          Featured
-                        </Badge>
-                      )}
-                    </Row>
-                    <Text variant="body-strong-m" onBackground="neutral-medium">
-                      {exp.company}
-                    </Text>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
-                      {exp.location}
-                    </Text>
-                  </Column>
-                  <Badge variant="neutral">{exp.period}</Badge>
-                </Row>
+                  {/* Header */}
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <h3 className="text-xl font-semibold text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] transition-colors">
+                          {exp.title}
+                        </h3>
+                        {exp.featured && (
+                          <span className="px-2 py-0.5 text-xs font-medium bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] rounded-full">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 mt-1 text-[hsl(var(--muted-foreground))]">
+                        <Building2 size={14} />
+                        <span className="text-sm">{exp.company}</span>
+                      </div>
+                      <p className="text-sm text-[hsl(var(--muted-foreground))] mt-0.5">
+                        {exp.location}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))] bg-[hsl(var(--secondary))] px-3 py-1 rounded-full">
+                      <Calendar size={14} />
+                      <span>{exp.period}</span>
+                    </div>
+                  </div>
 
-                <Column as="ul" gap="xs" style={{ paddingLeft: "var(--spacing-m)" }}>
-                  {exp.description.map((item, i) => (
-                    <Text
-                      as="li"
-                      key={i}
-                      variant="body-default-m"
-                      onBackground="neutral-weak"
-                    >
-                      {item}
-                    </Text>
-                  ))}
-                </Column>
+                  {/* Description */}
+                  <ul className="space-y-2 mb-4">
+                    {exp.description.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-sm text-[hsl(var(--muted-foreground))]"
+                      >
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[hsl(var(--primary))] shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <Row gap="s" wrap style={{ paddingTop: "var(--spacing-xs)" }}>
-                  {exp.tags.map((tag) => (
-                    <Badge key={tag} variant="neutral" size="s">
-                      {tag}
-                    </Badge>
-                  ))}
-                </Row>
-              </Column>
-            </Card>
-          ))}
-        </Column>
-      </Column>
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 text-xs font-medium bg-[hsl(var(--secondary))] text-[hsl(var(--muted-foreground))] rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
